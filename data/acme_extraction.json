@@ -1,0 +1,17 @@
+[
+  {
+    "field": "Amount", "value": 350000, "currency": "USD", "kind": "confirmed",
+    "line": 1, "speaker": "Sarah Johnson",
+    "excerpt": "We received approval from our CFO for a revised contract value of $350,000."
+  },
+  {
+    "field": "CloseDate", "value": "2027-09-30", "kind": "target",
+    "line": 2, "speaker": "Sarah Johnson",
+    "excerpt": "Unfortunately, procurement will need additional time, so we are now targeting September 30 for contract signature."
+  },
+  {
+    "field": "Budget_Confirmed__c", "value": true, "kind": "confirmed",
+    "line": 1, "speaker": "Sarah Johnson",
+    "excerpt": "We received approval from our CFO for a revised contract value of $350,000."
+  }
+]

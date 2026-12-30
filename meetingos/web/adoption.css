@@ -1,0 +1,82 @@
+.frame {width:min(890px,92%);margin:auto;padding:0}
+header {background:white;border-bottom:1px solid var(--light)}
+header div {display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}
+header span,footer {font-size:13px;color:var(--sub)}
+header a,.eyebrow {font-weight:620;color:var(--brand)}
+header a:hover {text-decoration:underline}
+#study {padding:clamp(26px,6vh,66px) 0 26px}
+footer.frame {padding:16px 0 30px;border-top:1px solid var(--light)}
+.eyebrow {display:block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:12px}
+h1 {font-size:clamp(25px,3.2vw,34px);letter-spacing:-1.1px;line-height:1.15}
+h2 {font-size:19px;line-height:1.3}
+p {max-width:68ch}
+.lead {font-size:16px;line-height:1.55;color:#465963;margin:12px 0 23px}
+.intro {display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(22px,4vw,44px);align-items:center}
+.intro h1 {font-size:clamp(32px,4.7vw,44px);letter-spacing:-1.8px;text-wrap:balance}
+.intro .panel {padding:6px 22px}
+.launch,.toolbar,.shellbar,.step,.identity,.chip {display:flex;align-items:center;gap:12px}
+.toolbar,.step {justify-content:space-between;flex-wrap:wrap}
+.launch {flex-wrap:wrap;margin-bottom:12px}
+.launch label{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:13px}
+.launch select {min-height:42px;padding:9px}
+.launch .btn {min-height:42px;font-size:14px;padding-inline:18px}
+.identity {padding:18px 0}
+.identity+.identity,.line+.line {border-top:1px solid var(--light)}
+.identity b {font-size:15px}
+.identity small {margin-top:2px;font-size:13px}
+.mos {--hue:#096757;--wash:#e3f4ed}
+.sf {--hue:#076099;--wash:#e3f3fe}
+.teams {--hue:#5653a5;--wash:#efedff}
+.mail {--hue:#0858ad;--wash:#e7f1ff}
+.chip {flex:none;justify-content:center;width:38px;height:38px;border-radius:10px;background:var(--wash);color:var(--hue)}
+.step {margin-bottom:12px}
+.step .eyebrow {margin:0}
+progress {width:126px;height:7px;border:none;border-radius:7px;overflow:hidden;background:#dee9e8;accent-color:var(--brand)}
+progress::-webkit-progress-bar {background:#dee9e8}
+progress::-webkit-progress-value {background:var(--brand)}
+.concept {border-top:3px solid var(--hue);overflow:hidden}
+.shellbar {padding:13px 22px;font-size:16px;border-bottom:1px solid var(--light);color:var(--hue)}
+.shellbar .dim {margin-left:auto;text-align:right}
+.mock {display:grid;grid-template-columns:30% 1fr;align-items:stretch;min-height:282px}
+.mock aside {background:#f7f9fb;padding:22px 14px;border-right:1px solid var(--light)}
+.mock aside small {margin:0 11px 10px}
+.mock aside div {padding:10px 11px;border-radius:7px;color:var(--sub);font-size:13px}
+.mock aside .picked {background:var(--wash);color:var(--hue);font-weight:600}
+.focus {padding:clamp(18px,3vw,30px)}
+.focus h2 {margin:6px 0}
+.focus .actions,.toolbar {margin-top:20px;gap:10px}
+.context {font-size:13px;font-weight:600;color:var(--hue)}
+.rule {padding:12px 0;border-block:1px solid var(--light);margin-top:18px}
+blockquote {margin-top:12px;font-size:14px}
+.actions .btn {min-height:40px}
+.notes {margin-top:20px}
+.choices {display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px}
+.choices .btn {min-height:58px;justify-content:flex-start;font-size:15px}
+.choices .chip {height:33px;width:33px}
+form label {display:grid;gap:6px;font-weight:600}
+form select {width:100%;font-weight:400;min-width:0}
+form .btn {justify-self:start}
+.line {display:grid;grid-template-columns:1fr 1.05fr 1.65fr;gap:18px;padding:15px 0}
+.line:first-child{padding-top:0}
+.line:last-child{padding-bottom:0}
+.line small {font-size:13px;margin-top:3px}
+.takeaway {border-left:3px solid var(--brand);padding:14px 17px;background:var(--soft);margin:20px 0}
+@media(max-width:710px){
+  .intro,.mock,.line,.choices {grid-template-columns:1fr}
+  .mock aside {display:none}
+  .intro {gap:18px}
+  .shellbar {padding:12px 15px;font-size:14px;gap:8px}
+  .line {gap:6px}
+  .line small {display:inline}
+  .launch label {font-size:14px}
+  .frame {width:91%}
+  .lead {font-size:15px}
+  header span,footer.frame {font-size:12px}
+  .choices {padding:14px}
+}
+@media print {
+  header,footer,.toolbar {display:none}
+  body {background:white}
+  #study {width:100%;padding:0}
+  .line {break-inside:avoid}
+}

@@ -1,0 +1,97 @@
+.sub {color:var(--muted);margin-top:4px;font-size:13px}
+.heading {display:flex;align-items:center;flex-wrap:wrap}
+nav,#switch {display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600}
+nav {background:#e9eef0;border:1px solid #dfe6ea;border-radius:8px;padding:3px}
+nav a {display:inline-block;padding:6px 15px;color:#46586a;text-decoration:none;border-radius:5px}
+nav a[aria-current="page"] {background:white;color:var(--teal);box-shadow:0 1px 3px #16394518}
+#switch {padding:0 18px;gap:15px;border-bottom:1px solid var(--line)}
+#switch button {color:var(--muted);border-bottom:2px solid transparent;padding:11px 3px}
+#switch button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+#switch button:hover,nav a:hover {color:var(--teal)}
+#lab {grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
+.fields,.pad {padding:17px 21px}
+.fields label {font-size:12.5px;font-weight:600;color:#304759;display:block;min-width:0}
+input,select,textarea {font:400 14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:block;width:100%;min-width:0;max-width:100%;color:var(--ink);background:white;margin-top:5px;border:1px solid #c9d5db;border-radius:6px;padding:7px 9px}
+input,select {height:37px;font-size:13px}
+textarea {line-height:1.62;padding:12px;min-height:200px}
+.date-fields {display:grid;grid-template-columns:minmax(135px,4fr) minmax(135px,6fr);gap:12px;margin:14px 0}
+#length {float:right;color:var(--muted);font-weight:400}
+#runtime,#input-note,.pad,#benchmark-note {font-size:12.5px;color:var(--muted);line-height:1.5}
+#input-note,#runtime {margin-top:9px}
+.decision {border-top:1px solid var(--line);padding:15px 21px 18px}
+@media(max-width:600px){.decision{padding:13px 14px}}
+.decision .actions {justify-content:flex-start}
+#error {padding:14px 16px;border-radius:7px;background:#ffeded;color:#8e2430;margin-bottom:14px}
+#total {font-variant-numeric:tabular-nums}
+#evidence {padding:15px 21px;background:#f1f9f7;border-bottom:1px solid #cee5df}
+#byline {font-size:12px;color:var(--teal)}
+blockquote {font-size:14px;line-height:1.6;margin:5px 0;color:#153c39}
+mark {background:#bee9dd;color:#103c38;border-radius:2px;padding:1px}
+#caution {color:#735010;font-size:12px}
+#caution:empty {display:none}
+.table-head,.mention {display:grid;align-items:center;grid-template-columns:1fr 1.75fr auto;gap:10px;padding:10px 21px;border-bottom:1px solid var(--line)}
+.table-head {font-size:11.5px;font-weight:600;color:var(--muted);background:#fafbfc}
+.mention {width:100%;text-align:left;font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+.mention span:nth-child(2) {min-width:0}
+.mention strong {display:block;font-size:13px;font-weight:570}
+.mention small {color:var(--muted);font-size:12px;display:block;margin-top:3px}
+.mention .kind {display:inline-block;font-weight:550;font-size:11px;color:#4c6274}
+.kind[data-kind=confirmed],.kind[data-kind=commitment] {color:var(--teal)}
+.kind[data-kind=denied],.kind[data-kind=ambiguous],.kind[data-kind=hypothetical] {color:#8d500a}
+.mention[aria-pressed=true],.case[aria-pressed=true] {background:var(--wash);box-shadow:inset 3px 0 var(--teal)}
+.mention:hover,.case:hover {background:#f3f8f9}
+#notes:not(:empty) {padding:13px 21px;font-size:12.5px;color:#74500c;background:#fffbf4}
+#notes p+p {margin-top:6px}
+details {padding:12px 21px;font-size:13px;color:#394f5f}
+details+details {border-top:1px solid var(--line)}
+details summary {cursor:pointer;color:var(--teal);font-weight:600}
+details div p {margin-top:9px;overflow-wrap:anywhere}
+.table-wrap {overflow-x:auto}
+table {width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+th,td {padding:10px 21px;border-bottom:1px solid var(--line)}
+th {font-weight:550}
+thead th {background:#fafbfc;color:var(--muted);font-size:12px}
+tr :first-child {text-align:left}
+td.f1 {font-weight:680;color:var(--teal)}
+#benchmark-note {padding:13px 21px}
+.case-grid {display:grid;grid-template-columns:36fr 64fr;gap:20px;margin-top:20px;align-items:start}
+.case-grid .panel-header {min-height:57px}
+.case {width:100%;display:grid;grid-template-columns:1fr 56px 56px;gap:5px;align-items:center;text-align:left;padding:12px 16px;font-size:13px}
+.case+.case {border-top:1px solid var(--line)}
+.case span {color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums;text-align:right}
+.case b {font-weight:550}
+.case-grid .lab-link {padding:2px 0;white-space:nowrap}
+#case-source {padding:15px 20px;background:#f7fafb;font-size:13px;line-height:1.6;border-bottom:1px solid var(--line)}
+#case-source strong {color:#265953;margin-right:6px}
+#case-source p+p {margin-top:7px}
+#case-results {display:grid;grid-template-columns:1fr 1fr}
+#case-results section {padding:14px 20px;font-size:12.5px;min-width:0;overflow-wrap:anywhere}
+#case-results section+section {border-left:1px solid var(--line)}
+#case-results p {margin:7px 0}
+#case-results .miss {color:#85451c}
+#case-results .hit {color:var(--teal)}
+#case-results h3 {margin:0 0 11px;font-size:14px}
+@media(max-width:1000px){
+  #lab,.case-grid {grid-template-columns:minmax(0,1fr)}
+  .wrap {width:min(740px,94%)}
+  #text {height:225px}
+}
+@media(max-width:600px){
+  .heading {display:flex}
+  .fields,.pad,.table-head,.mention,#evidence,#case-source,#case-results section,details {padding-left:13px;padding-right:13px}
+  .table-head,.mention {grid-template-columns:minmax(74px,1fr) minmax(0,1.6fr) auto;gap:6px}
+  .date-fields,#case-results {grid-template-columns:minmax(0,1fr)}
+  #case-results section+section {border:0;border-top:1px solid var(--line)}
+  th,td {padding:10px 12px}
+  .panel-header {flex-wrap:wrap}
+  .case {padding:10px 12px;grid-template-columns:1fr 45px 45px}
+  .case .case-label {overflow-wrap:anywhere}
+  #total {margin-left:0}
+}
+.mention .ref {grid-column:3;grid-row:1;white-space:nowrap}
+.mention > :nth-child(2) {grid-column:2;grid-row:1}
+#evidence {overflow-wrap:anywhere}
+@media(max-width:600px){
+  .table-head,.mention {grid-template-columns:minmax(74px,1fr) minmax(0,1.6fr) 41px}
+  .table-head :last-child {text-align:right}
+}

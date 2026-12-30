@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seller review · MeetingOS</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/seller.css">
+  <script src="/static/seller.js" defer></script>
+</head>
+<body>
+  <header class="app-bar">
+    <div class="wrap">
+      <a class="brand" href="/learn" aria-label="MeetingOS learning tools" title="Learning tools">
+        <svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#066a62"/>
+          <path d="M7 13v7m4.5-12v16M16 12v7m4.5-11v16M25 13v7" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        MeetingOS
+      </a>
+      <span class="org">Meridian Systems</span>
+      <a class="lab-link" href="/meetings">Meetings</a>
+      <a class="lab-link" href="/recommend">Recommendations</a>
+      <a class="lab-link" href="/resolve">Deal matching</a>
+      <a class="lab-link" href="/pilot">Pilot lab</a>
+      <span class="environment">Practice workspace</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="heading">
+      <div><h1>Seller review</h1><p class="muted">Review each field, then apply approved changes to the mock CRM.</p></div>
+      <button id="refresh" class="secondary">Refresh records</button>
+    </header>
+    <p id="message" role="status" aria-live="polite">Checking the latest opportunity…</p>
+    <div id="problem" role="alert" hidden><span id="error"></span><button class="secondary" id="reload">Reload review</button></div>
+    <div id="work" hidden>
+      <div class="deal-strip">
+        <div><strong id="opportunity"></strong><p id="account"></p></div>
+        <div><span>Record</span><strong id="record-id"></strong></div>
+        <div><span>Stage</span><strong id="stage-name"></strong></div>
+        <div><span>Owner</span><strong id="owner"></strong></div>
+        <div><span>Order</span><strong id="order"></strong></div>
+      </div>
+      <details class="panel" id="source" hidden><summary>Meeting transcript</summary><div id="lines"></div></details>
+      <p id="missing" class="warning" hidden></p>
+      <div class="board">
+        <section class="panel rail">
+          <header class="panel-header"><h2>Recommendations</h2><span class="tag" id="count"></span></header>
+          <div id="list"></div>
+          <p id="summary" class="muted"></p>
+          <section id="execution" hidden>
+            <h3 id="operation-title" tabindex="-1">Apply approved changes</h3>
+            <div id="pending" hidden>
+              <ul id="changes"></ul>
+              <label id="task-label" hidden><input type="checkbox" id="with-task"><span id="task"></span></label>
+              <label class="scenario">Delivery scenario
+                <select id="scenario">
+                  <option value="normal">Normal delivery</option>
+                  <option value="timeout_after">Timeout after save</option>
+                  <option value="timeout_before">Timeout before delivery</option>
+                  <option value="task_failure" disabled>Task fails during save</option>
+                </select>
+              </label>
+              <button id="apply" class="primary">Apply to mock CRM</button>
+            </div>
+            <div id="result" role="status" hidden></div>
+            <button id="recover" class="primary" hidden>Check outcome</button>
+            <button id="replay" class="secondary" hidden>Replay same request</button>
+            <details id="log" hidden><summary>Execution history</summary><div id="records"></div></details>
+          </section>
+        </section>
+        <section id="inspector" class="panel">
+          <header class="panel-header"><h2 id="title" tabindex="-1"></h2><span class="tag" id="version"></span><span id="badge"></span></header>
+          <div class="pad">
+            <div id="comparison">
+              <div><span>Current CRM value</span><strong id="before"></strong></div>
+              <span aria-hidden="true">→</span>
+              <div><span id="value-label">Proposed value</span><strong id="after"></strong></div>
+            </div>
+            <blockquote id="evidence"></blockquote>
+            <div id="reason"></div>
+            <p class="muted" id="caution"></p>
+            <p class="notice" id="decision-state"></p>
+            <div id="controls">
+              <button class="primary" id="approve">Approve</button>
+              <button class="secondary" id="edit">Edit</button>
+              <button class="secondary" id="clarify">Ask for clarification</button>
+              <button class="danger" id="reject">Reject</button>
+              <button class="secondary" id="reopen">Reopen for review</button>
+            </div>
+            <form id="editor" hidden>
+              <h3 id="form-heading"></h3>
+              <div id="editing">
+                <div id="later" hidden>
+                  <button class="secondary" type="button" id="reply">Use simulated reply</button>
+                  <span id="reply-info"></span>
+                </div>
+                <label for="new-value" id="value-title"></label><div id="entry"></div>
+                <p class="muted" id="rule-hint"></p>
+              </div>
+              <label id="why" for="note"></label>
+              <textarea id="note" maxlength="320" minlength="4" rows="2" required></textarea>
+              <p class="muted" id="note-tip"></p>
+              <p id="form-error" role="alert"></p>
+              <div class="form-actions"><button class="primary" type="submit" id="save"></button><button class="secondary" type="button" id="cancel">Cancel</button></div>
+            </form>
+          </div>
+          <details id="history-block"><summary id="history-label">Field history</summary><ol id="timeline"></ol></details>
+        </section>
+      </div>
+      <section class="panel extras" id="questions" hidden>
+        <details id="draft-block"><summary>Follow-up draft <span>Unsent · Only open questions are included</span></summary><div id="draft"></div></details>
+      </section>
+      <footer class="footnote">Only synthetic CRM records change. No messages are sent.</footer>
+    </div>
+  </main>
+</body>
+</html>

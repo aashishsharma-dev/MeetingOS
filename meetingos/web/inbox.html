@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inbox · MeetingOS</title>
+  <link rel="stylesheet" href="/static/inbox.css">
+  <script src="/static/inbox.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workspace</a>
+  <aside id="rail">
+    <a class="brand" href="#inbox" aria-label="MeetingOS inbox">
+      <svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#087265"/>
+        <path d="M7 13v7m4.5-12v16M16 12v7m4.5-11v16M25 13v7" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>MeetingOS
+    </a>
+    <span class="section-label">Workspace</span>
+    <nav id="menu" aria-label="Workspace"></nav>
+    <div class="profile"><span class="avatar">AB</span><div><b>Avery Brooks</b><small>Meridian Systems</small></div></div>
+  </aside>
+  <div class="shell">
+    <header class="topline">
+      <div id="crumb"></div>
+      <div class="connection"><svg width="19" height="16" viewBox="0 0 24 20" aria-hidden="true"><path d="M8.6 4a5 5 0 0 1 8.7 1.8 6.2 6.2 0 1 1 .1 12.3 6.1 6.1 0 0 1-2.3-.45A5.4 5.4 0 0 1 6 17a5 5 0 0 1-2-9.4A4.1 4.1 0 0 1 8.6 4Z" fill="currentColor"/></svg>Salesforce <span>Simulated</span></div>
+      <button id="refresh" aria-label="Refresh workspace" title="Refresh workspace"></button>
+    </header>
+    <main id="main" tabindex="-1">
+      <div id="alert" role="alert" hidden></div>
+      <div id="page"><p role="status">Loading your meetings…</p></div>
+    </main>
+  </div>
+  <dialog id="editor" aria-labelledby="dialog-title"></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

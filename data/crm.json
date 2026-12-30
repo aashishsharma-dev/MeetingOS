@@ -1,0 +1,145 @@
+{
+  "accounts": [
+    {"id": "A01", "name": "Acme Corporation", "domain": "acme.example"},
+    {"id": "A02", "name": "Acme Logistics Canada", "domain": "acmelogistics.example"},
+    {"id": "A03", "name": "Northbank Foods", "domain": "northbankfoods.example"},
+    {"id": "A04", "name": "Kestrel Works", "domain": "kestrelworks.example"},
+    {"id": "A05", "name": "Juniper Lane Studios", "domain": "juniperlane.example"}
+  ],
+  "contacts": [
+    {"id": "C01", "account_id": "A01", "name": "Sarah Johnson", "email": "sarah.johnson@acme.example"},
+    {"id": "C02", "account_id": "A01", "name": "Mateo Ross", "email": "mateo.ross@acme.example"},
+    {"id": "C03", "account_id": "A02", "name": "Sofia Chen", "email": "sofia.chen@acmelogistics.example"},
+    {"id": "C04", "account_id": "A02", "name": "Luc Roy", "email": "luc.roy@acmelogistics.example"},
+    {"id": "C05", "account_id": "A03", "name": "Theo Okafor", "email": "theo.okafor@northbankfoods.example"},
+    {"id": "C06", "account_id": "A03", "name": "Rina Park", "email": "rina.park@northbankfoods.example"},
+    {"id": "C07", "account_id": "A04", "name": "Élodie Martin", "email": "elodie.martin@kestrelworks.example"},
+    {"id": "C08", "account_id": "A04", "name": "Tomas Novak", "email": "tomas.novak@kestrelworks.example"},
+    {"id": "C09", "account_id": "A05", "name": "Morgan Hall", "email": "morgan.hall@juniperlane.example"},
+    {"id": "C10", "account_id": "A05", "name": "Ari Shah", "email": "ari.shah@juniperlane.example"}
+  ],
+  "opportunities": [
+    {
+      "id": "O01", "account_id": "A01", "contact_id": "C01",
+      "name": "Enterprise Platform Expansion",
+      "amount": 250000, "currency": "USD", "close_date": "2027-07-31",
+      "budget_confirmed": false, "stage": "Qualification",
+      "owner": "Avery Brooks", "version": 1, "writable": true
+    },
+    {
+      "id": "O02", "account_id": "A01", "contact_id": "C02",
+      "name": "Service Desk Renewal",
+      "amount": 87000, "currency": "USD", "close_date": "2027-10-15",
+      "budget_confirmed": true, "stage": "Proposal/Price Quote",
+      "owner": "Avery Brooks", "version": 1, "writable": true
+    },
+    {
+      "id": "O03", "account_id": "A02", "contact_id": "C03",
+      "name": "Toronto Dispatch Pilot",
+      "amount": 68000, "currency": "CAD", "close_date": "2027-08-20",
+      "budget_confirmed": false, "stage": "Needs Analysis",
+      "owner": "Noah Miller", "version": 1, "writable": true
+    },
+    {
+      "id": "O04", "account_id": "A02", "contact_id": "C04",
+      "name": "Warehouse Analytics Add-on",
+      "amount": 32000, "currency": "CAD", "close_date": "2027-05-28",
+      "budget_confirmed": false, "stage": "Closed Lost",
+      "owner": "Noah Miller", "version": 1, "writable": true
+    },
+    {
+      "id": "O05", "account_id": "A03", "contact_id": "C05",
+      "name": "Distribution Center Rollout",
+      "amount": 142000, "currency": "USD", "close_date": "2027-09-15",
+      "budget_confirmed": true, "stage": "Proposal/Price Quote",
+      "owner": "Avery Brooks", "version": 1, "writable": true
+    },
+    {
+      "id": "O06", "account_id": "A03", "contact_id": "C05",
+      "name": "Retail Portal Rollout",
+      "amount": 126000, "currency": "USD", "close_date": "2027-09-15",
+      "budget_confirmed": false, "stage": "Qualification",
+      "owner": "Avery Brooks", "version": 1, "writable": true
+    },
+    {
+      "id": "O07", "account_id": "A04", "contact_id": "C07",
+      "name": "Supplier Collaboration Suite",
+      "amount": 198000, "currency": "EUR", "close_date": "2027-06-01",
+      "budget_confirmed": true, "stage": "Closed Won",
+      "owner": "Mina Ford", "version": 1, "writable": true
+    },
+    {
+      "id": "O08", "account_id": "A04", "contact_id": "C08",
+      "name": "Finance Systems Integration",
+      "amount": 52000, "currency": "EUR", "close_date": "2027-11-30",
+      "budget_confirmed": false, "stage": "Qualification",
+      "owner": "Rae Ellis", "version": 1, "writable": false
+    },
+    {
+      "id": "O09", "account_id": "A05", "contact_id": "C09",
+      "name": "Client Onboarding Services",
+      "amount": 24000, "currency": "USD", "close_date": "2027-06-30",
+      "budget_confirmed": true, "stage": "Negotiation/Review",
+      "owner": "Noah Miller", "version": 1, "writable": true
+    },
+    {
+      "id": "O10", "account_id": "A05", "contact_id": "C10",
+      "name": "Production Team Licenses",
+      "amount": 75000, "currency": "USD", "close_date": "2027-06-04",
+      "budget_confirmed": true, "stage": "Closed Won",
+      "owner": "Noah Miller", "version": 1, "writable": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T01", "opportunity_id": "O01", "subject": "Share revised pricing options",
+      "due_date": "2027-06-10", "status": "Completed"
+    },
+    {
+      "id": "T02", "opportunity_id": "O02", "subject": "Request the current seat count",
+      "due_date": "2027-06-11", "status": "Open"
+    },
+    {
+      "id": "T03", "opportunity_id": "O03", "subject": "Send the pilot scope to dispatch leads",
+      "due_date": "2027-06-21", "status": "Open"
+    },
+    {
+      "id": "T04", "opportunity_id": "O05", "subject": "Confirm distribution center locations",
+      "due_date": "2027-06-22", "status": "Open"
+    },
+    {
+      "id": "T05", "opportunity_id": "O07", "subject": "Archive the signed order form",
+      "due_date": "2027-06-02", "status": "Completed"
+    },
+    {
+      "id": "T06", "opportunity_id": "O09", "subject": "Send the onboarding checklist",
+      "due_date": "2027-06-18", "status": "Open"
+    }
+  ],
+  "metadata": [
+    {
+      "field": "Amount", "label": "Amount", "type": "currency",
+      "updateable": true, "required": false, "picklist": []
+    },
+    {
+      "field": "CloseDate", "label": "Close date", "type": "date",
+      "updateable": true, "required": true, "picklist": []
+    },
+    {
+      "field": "Budget_Confirmed__c", "label": "Budget confirmed", "type": "boolean",
+      "updateable": true, "required": false, "picklist": []
+    },
+    {
+      "field": "StageName", "label": "Stage", "type": "picklist",
+      "updateable": false, "required": true,
+      "picklist": [
+        "Qualification", "Needs Analysis", "Proposal/Price Quote",
+        "Negotiation/Review", "Closed Won", "Closed Lost"
+      ]
+    },
+    {
+      "field": "Internal_Margin__c", "label": "Internal margin", "type": "percent",
+      "updateable": false, "required": false, "picklist": []
+    }
+  ]
+}

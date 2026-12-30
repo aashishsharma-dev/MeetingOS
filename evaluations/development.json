@@ -1,0 +1,102 @@
+[
+  {
+    "id": "D01",
+    "name": "Acme revises the contract and signature target",
+    "meeting_id": "M01",
+    "scenario": "acme",
+    "expected_fields": {"Amount": 350000, "CloseDate": "2027-09-30", "Budget_Confirmed__c": true},
+    "expected_outcome": "proposed",
+    "basis": "Sarah reports CFO approval of the revised amount and a September signature target. Neither the stage nor a technical meeting date is confirmed.",
+    "evidence": {"Amount": 1, "CloseDate": 2, "Budget_Confirmed__c": 1}
+  },
+  {
+    "id": "D02",
+    "name": "A possible budget increase depends on finance",
+    "meeting_id": "M02",
+    "scenario": "hypothetical",
+    "expected_fields": {},
+    "expected_outcome": "withheld",
+    "basis": "Sofia calls CAD 95,000 a planning figure and explicitly asks to keep the quote.",
+    "evidence": {}
+  },
+  {
+    "id": "D03",
+    "name": "Two open rollouts share one contact",
+    "meeting_id": "M03",
+    "scenario": "ambiguous_deal",
+    "expected_fields": {},
+    "expected_outcome": "blocked",
+    "basis": "Theo is the contact on both O05 and O06. The customer must identify the order before the date can be applied.",
+    "evidence": {}
+  },
+  {
+    "id": "D04",
+    "name": "A customer requests a change to a signed deal",
+    "meeting_id": "M04",
+    "scenario": "closed_won",
+    "expected_fields": {},
+    "expected_outcome": "blocked",
+    "basis": "O07 is Closed Won. The request to reopen it and revise its amount needs a separate amendment review.",
+    "evidence": {}
+  },
+  {
+    "id": "D05",
+    "name": "Operations and legal disagree on the signing date",
+    "meeting_id": "M05",
+    "scenario": "conflicting_dates",
+    "expected_fields": {},
+    "expected_outcome": "withheld",
+    "basis": "July 7 and July 12 remain unresolved. The onboarding checklist request already has an open task, T06.",
+    "evidence": {}
+  },
+  {
+    "id": "D06",
+    "name": "Amount permission is revoked before review",
+    "meeting_id": "M01",
+    "scenario": "restricted_amount",
+    "expected_fields": {"CloseDate": "2027-09-30", "Budget_Confirmed__c": true},
+    "expected_outcome": "proposed",
+    "basis": "The reviewer cannot update Amount. The signature target and budget confirmation are still supported and writable.",
+    "evidence": {"CloseDate": 2, "Budget_Confirmed__c": 1}
+  },
+  {
+    "id": "D07",
+    "name": "An extracted euro amount conflicts with a USD opportunity",
+    "meeting_id": "M01",
+    "scenario": "currency_mismatch",
+    "expected_fields": {"CloseDate": "2027-09-30", "Budget_Confirmed__c": true},
+    "expected_outcome": "proposed",
+    "basis": "O01 uses USD. Withhold the EUR amount without converting it. CFO approval and the signature target remain independently supported.",
+    "evidence": {"CloseDate": 2, "Budget_Confirmed__c": 1}
+  },
+  {
+    "id": "D08",
+    "name": "The meeting contact belongs to another Acme account",
+    "meeting_id": "M01",
+    "scenario": "wrong_contact",
+    "expected_fields": {},
+    "expected_outcome": "blocked",
+    "basis": "C03 belongs to Acme Logistics Canada. O01 belongs to Acme Corporation. Similar names cannot resolve this mismatch.",
+    "evidence": {}
+  },
+  {
+    "id": "D09",
+    "name": "Replay an already executed meeting",
+    "meeting_id": "M01",
+    "scenario": "replay",
+    "expected_fields": {},
+    "expected_outcome": "replayed",
+    "basis": "All approved changes have already been applied. Reuse the result without generating new proposals or applying a second update.",
+    "evidence": {}
+  },
+  {
+    "id": "D10",
+    "name": "Another user modifies the opportunity after approval",
+    "meeting_id": "M01",
+    "scenario": "version_changed",
+    "expected_fields": {},
+    "expected_outcome": "stale",
+    "basis": "The reviewer approved an earlier record version. Preserve the newer version and require a fresh review before any write.",
+    "evidence": {}
+  }
+]

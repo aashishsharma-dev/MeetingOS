@@ -1,0 +1,14 @@
+{
+  "order_refs": {
+    "O05": "NB-1042",
+    "O06": "NB-1078"
+  },
+  "simulated_replies": {
+    "M03": {
+      "account_id": "A03",
+      "contact_id": "C05",
+      "speaker": "Rina Park",
+      "order_ref": "NB-1078"
+    }
+  }
+}

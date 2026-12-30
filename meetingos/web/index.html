@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f8f9">
+  <title>MeetingOS · Opportunity review</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/acme.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="app-bar">
+    <div class="wrap">
+      <a class="brand" href="/learn" aria-label="MeetingOS learning tools" title="Learning tools">
+        <svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#066a62"/>
+          <path d="M7 13v7m4.5-12v16M16 12v7m4.5-11v16M25 13v7" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        MeetingOS
+      </a>
+      <span class="org">Meridian Systems</span>
+      <a class="lab-link" href="/meetings">Meetings</a>
+      <a class="lab-link" href="/resolve">Deal matching</a>
+      <a class="lab-link" href="/extract">Transcript lab</a>
+      <a class="lab-link" href="/recommend">Recommendations</a>
+      <a class="lab-link" href="/seller">Seller review</a>
+      <span class="environment">Practice workspace</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="message" role="status">Loading the synthetic meeting…</p>
+    <div id="problem" role="alert" hidden>
+      <span id="error"></span>
+      <button class="secondary" id="retry">Reload review</button>
+    </div>
+    <div id="workspace" hidden>
+      <header class="heading">
+        <div>
+          <div class="title"><h1 id="account"></h1><span id="status"></span></div>
+          <div class="meta">
+            <span id="title"></span>
+            <span><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 4h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM7 2v5m10-5v5M3 10h18"/></svg><span id="date"></span></span>
+          </div>
+        </div>
+        <button class="secondary" id="history">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.2 7.2M3 5v6h6m3-4v5l3.5 2"/></svg>
+          Activity log
+        </button>
+      </header>
+      <div class="columns">
+        <section class="panel transcript" aria-labelledby="transcript-title">
+          <header class="panel-header">
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 4h14q2 0 2 2v10q0 2-2 2H9l-5 4v-4q-1 0-1-2V6q0-2 2-2Zm2 5h10M7 13h6"/></svg>
+            <h2 id="transcript-title">Transcript</h2>
+            <span class="tag" id="line-count"></span>
+          </header>
+          <div class="participant">
+            <span id="initials" aria-hidden="true"></span>
+            <div><strong id="speaker"></strong><span id="email"></span></div>
+          </div>
+          <ol id="lines"></ol>
+        </section>
+
+        <section class="panel review" aria-labelledby="review-title">
+          <header class="panel-header">
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 7h17l-4-4m4 4-4 4M21 17H4l4-4m-4 4 4 4"/></svg>
+            <h2 id="review-title">Opportunity changes</h2>
+            <span class="tag" id="validation"></span>
+          </header>
+          <div class="record">
+            <strong id="opportunity"></strong>
+            <span id="stage"></span>
+          </div>
+          <div id="changes" role="group" aria-label="Select fields and inspect evidence"></div>
+          <div class="reason" aria-live="polite">
+            <div class="source">
+              <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 16h4l4-5V5H3v6h4l-4 5Zm11 0h4l4-5V5h-8v6h4l-4 5Z"/></svg>
+              <strong id="citation"></strong>
+            </div>
+            <blockquote id="excerpt"></blockquote>
+            <p id="explanation"></p>
+            <p id="uncertainty"></p>
+          </div>
+          <div id="receipt" hidden><strong id="version"></strong><span id="receipt-id"></span></div>
+          <footer class="decision">
+            <p id="hint" role="status" tabindex="-1"></p>
+            <div class="actions">
+              <button class="secondary" id="reject">Reject all</button>
+              <button class="primary" id="proceed"></button>
+            </div>
+          </footer>
+        </section>
+      </div>
+      <footer class="footnote">Synthetic data · Deterministic extraction · No live Salesforce connection</footer>
+    </div>
+  </main>
+
+  <template id="change-template">
+    <div class="change">
+      <label><input type="checkbox"></label>
+      <button class="inspect" type="button">
+        <span class="field"><strong></strong><span class="risk"></span></span>
+        <span class="values">
+          <span class="sr">Original</span><span class="before"></span>
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+          <span class="sr">Proposed</span><strong class="after"></strong>
+        </span>
+        <span class="ref"></span>
+      </button>
+    </div>
+  </template>
+  <dialog id="log" aria-labelledby="log-title">
+    <h2 id="log-title">Activity log</h2>
+    <ol id="events"></ol>
+    <form method="dialog" class="actions"><button class="secondary">Close</button></form>
+  </dialog>
+  <dialog id="decline" aria-labelledby="decline-title">
+    <h2 id="decline-title">Reject all changes?</h2>
+    <p>This closes the review without updating the mock opportunity.</p>
+    <form id="rejection">
+      <label for="reason">Reason for rejection</label>
+      <textarea id="reason" rows="3" required maxlength="250" autofocus></textarea>
+      <div class="actions">
+        <button class="secondary" type="button" id="cancel">Cancel</button>
+        <button class="danger" type="submit">Reject all</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

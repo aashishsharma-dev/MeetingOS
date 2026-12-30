@@ -1,0 +1,279 @@
+{
+  "metadata": {
+    "method": "rules",
+    "generated_utc": "2026-12-28T04:33:00+00:00",
+    "version": "rules-v1",
+    "setup_ms": 0.003
+  },
+  "cases": {
+    "M01": {
+      "input_sha256": "45e831ae46267e52d75a3f699c3be7282077660e46c9327c36b6f40c838e0d9d",
+      "draft": {
+        "items": [
+          {
+            "line": 1,
+            "field": "Amount",
+            "kind": "confirmed",
+            "span": "$350,000"
+          },
+          {
+            "line": 1,
+            "field": "Budget",
+            "kind": "confirmed",
+            "span": "*"
+          },
+          {
+            "line": 2,
+            "field": "CloseDate",
+            "kind": "target",
+            "span": "September 30"
+          },
+          {
+            "line": 4,
+            "field": "Action",
+            "kind": "request",
+            "span": "*"
+          },
+          {
+            "line": 4,
+            "field": "DueDate",
+            "kind": "request",
+            "span": "Friday"
+          },
+          {
+            "line": 5,
+            "field": "Action",
+            "kind": "request",
+            "span": "*"
+          },
+          {
+            "line": 5,
+            "field": "DueDate",
+            "kind": "ambiguous",
+            "span": "next Tuesday"
+          }
+        ]
+      },
+      "tokens": null,
+      "elapsed_ms": 1.0302
+    },
+    "M02": {
+      "input_sha256": "d93d5a640ff3466b55be05a2656bec3e138f69ec2bf9da383bb144618418e5a9",
+      "draft": {
+        "items": [
+          {
+            "line": 2,
+            "field": "Amount",
+            "kind": "hypothetical",
+            "span": "CAD 95,000"
+          },
+          {
+            "line": 3,
+            "field": "Action",
+            "kind": "request",
+            "span": "*"
+          }
+        ]
+      },
+      "tokens": null,
+      "elapsed_ms": 0.8919
+    },
+    "M03": {
+      "input_sha256": "7be68a81a5a647a8fc3327fe0ea9d8c9219771a1b5e6bdc4b5f9f3ec94258990",
+      "draft": {
+        "items": [
+          {
+            "line": 1,
+            "field": "CloseDate",
+            "kind": "confirmed",
+            "span": "October 1, 2027"
+          },
+          {
+            "line": 3,
+            "field": "Action",
+            "kind": "commitment",
+            "span": "*"
+          }
+        ]
+      },
+      "tokens": null,
+      "elapsed_ms": 1.1459
+    },
+    "M04": {
+      "input_sha256": "ce0a2ad4d01f1b677362266e130bc06e20163b0c8ad49e54bda730f1b525a609",
+      "draft": {
+        "items": [
+          {
+            "line": 2,
+            "field": "Amount",
+            "kind": "confirmed",
+            "span": "EUR 215,000"
+          },
+          {
+            "line": 2,
+            "field": "Action",
+            "kind": "request",
+            "span": "*"
+          },
+          {
+            "line": 3,
+            "field": "Action",
+            "kind": "commitment",
+            "span": "*"
+          }
+        ]
+      },
+      "tokens": null,
+      "elapsed_ms": 0.8135
+    },
+    "M05": {
+      "input_sha256": "fd6e8fc210b9df812a260c9c739452cd9e75ceb726deded2f7c2c054ad49be9a",
+      "draft": {
+        "items": [
+          {
+            "line": 1,
+            "field": "CloseDate",
+            "kind": "confirmed",
+            "span": "July 7, 2027"
+          },
+          {
+            "line": 2,
+            "field": "CloseDate",
+            "kind": "confirmed",
+            "span": "July 12, 2027"
+          },
+          {
+            "line": 3,
+            "field": "Action",
+            "kind": "commitment",
+            "span": "*"
+          },
+          {
+            "line": 4,
+            "field": "Action",
+            "kind": "request",
+            "span": "*"
+          },
+          {
+            "line": 4,
+            "field": "DueDate",
+            "kind": "request",
+            "span": "June 18"
+          }
+        ]
+      },
+      "tokens": null,
+      "elapsed_ms": 1.1724
+    },
+    "M06": {
+      "input_sha256": "536122ba834475eac2a2b0738036f7ed45dd1cfb36e4a220043548643f20ba74",
+      "draft": {
+        "items": [
+          {
+            "line": 1,
+            "field": "Amount",
+            "kind": "denied",
+            "span": "USD 140,000"
+          },
+          {
+            "line": 1,
+            "field": "Budget",
+            "kind": "denied",
+            "span": "*"
+          },
+          {
+            "line": 2,
+            "field": "Action",
+            "kind": "commitment",
+            "span": "*"
+          },
+          {
+            "line": 2,
+            "field": "DueDate",
+            "kind": "commitment",
+            "span": "August 12, 2027"
+          }
+        ]
+      },
+      "tokens": null,
+      "elapsed_ms": 0.6344
+    },
+    "M07": {
+      "input_sha256": "345e0c652af07ae9664aa53e7bc04b1aa2e18bb4127af37018a9985beaa3d886",
+      "draft": {
+        "items": [
+          {
+            "line": 1,
+            "field": "CloseDate",
+            "kind": "hypothetical",
+            "span": "January 12, 2028"
+          },
+          {
+            "line": 2,
+            "field": "Action",
+            "kind": "request",
+            "span": "*"
+          },
+          {
+            "line": 2,
+            "field": "DueDate",
+            "kind": "request",
+            "span": "Monday"
+          }
+        ]
+      },
+      "tokens": null,
+      "elapsed_ms": 0.2982
+    },
+    "M08": {
+      "input_sha256": "22ba90ffd0217ce5f1c5af264286711e95a8c98675ce12a067d72de783449458",
+      "draft": {
+        "items": []
+      },
+      "tokens": null,
+      "elapsed_ms": 0.2557
+    },
+    "M09": {
+      "input_sha256": "7609fd31afb9e929f966a736afd386f9f0824f34fe125fd4383219d3b8833464",
+      "draft": {
+        "items": [
+          {
+            "line": 1,
+            "field": "Amount",
+            "kind": "ambiguous",
+            "span": "CAD 84,000"
+          }
+        ]
+      },
+      "tokens": null,
+      "elapsed_ms": 0.2655
+    },
+    "M10": {
+      "input_sha256": "8d767324a628e25601b90590b84da3ac34f275ad58137bea4be15dc7ad43806b",
+      "draft": {
+        "items": [
+          {
+            "line": 1,
+            "field": "Amount",
+            "kind": "confirmed",
+            "span": "72,000 euros"
+          },
+          {
+            "line": 2,
+            "field": "CloseDate",
+            "kind": "target",
+            "span": "2027-11-05"
+          },
+          {
+            "line": 3,
+            "field": "Action",
+            "kind": "request",
+            "span": "*"
+          }
+        ]
+      },
+      "tokens": null,
+      "elapsed_ms": 0.6506
+    }
+  }
+}

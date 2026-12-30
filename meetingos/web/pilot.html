@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pilot lab · MeetingOS</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/pilot.css">
+  <script src="/static/pilot.js" defer></script>
+</head>
+<body>
+  <header class="app-bar">
+    <div class="wrap">
+      <a class="brand" href="/learn" aria-label="MeetingOS learning tools" title="Learning tools">
+        <svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#066a62"/>
+          <path d="M7 13v7m4.5-12v16M16 12v7m4.5-11v16M25 13v7" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        MeetingOS
+      </a>
+      <span class="org">Meridian Systems</span>
+      <a class="lab-link" href="/meetings">Meetings</a>
+      <a class="lab-link" href="/recommend">Recommendations</a>
+      <a class="lab-link" href="/seller">Seller review</a>
+      <span class="environment">Practice workspace</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="heading">
+      <div><h1>Pilot lab</h1><p class="muted">Of all the meetings in scope, how many actually save a seller time?</p></div>
+      <button class="secondary" id="reset">Reset example</button>
+    </header>
+    <div class="labs">
+      <p><strong>Illustrative cohort</strong> · These numbers are editable assumptions. They are independent of your local reviews.</p>
+      <div id="presets" role="group" aria-label="Simulate a constraint">
+        <button class="secondary" data-example="data">Missing transcripts</button>
+        <button class="secondary" data-example="adoption">Low adoption</button>
+        <button class="secondary" data-example="time">Slow reviews</button>
+      </div>
+    </div>
+    <div class="pilot-grid">
+      <section class="panel calc">
+        <header class="panel-header"><h2>Meeting funnel</h2><span class="tag">One pilot period</span></header>
+        <div class="pad">
+          <div id="funnel"></div>
+          <div class="calc-row">
+            <label>Manual minutes<input type="number" id="manual" min="0" max="240" step="0.5" value="12"></label>
+            <label>Assisted minutes<input type="number" id="assisted" min="0" max="240" step="0.5" value="3"></label>
+            <label>Exception minutes<input type="number" id="triage" min="0" max="240" step="0.5" value="1"></label>
+          </div>
+          <p class="muted">Include corrections and duplicate entry in assisted time. Add exception time only for meetings lost before the seller can review.</p>
+          <p id="invalid" role="alert" hidden></p>
+        </div>
+      </section>
+      <section class="panel">
+        <header class="panel-header"><h2>What the team gains</h2><span class="tag">Modeled</span></header>
+        <div class="pad" id="results" aria-live="polite">
+          <div class="metrics">
+            <div><strong id="coverage"></strong><span>Useful coverage</span></div>
+            <div><strong id="adoption"></strong><span>Review rate</span></div>
+            <div><strong id="saved"></strong><span id="sign"></span></div>
+          </div>
+          <p id="math"></p>
+          <p id="lesson" class="notice"></p>
+          <h3>Which assumption would you test first?</h3>
+          <p id="measure"></p>
+          <p class="muted">Compare equally accurate outcomes. A harmful wrong-record recommendation triggers investigation even when modeled savings are positive.</p>
+        </div>
+        <details><summary>How the calculation works</summary>
+          <div class="detail">The baseline assumes every meeting needs manual work. A usable review replaces that work. Unusable reviews cost review time plus a full manual redo. Unreviewed meetings stay manual. Exceptions before review also require triage. Count every in-scope meeting once. No inference cost, fixed rollout effort or cash saving is assumed.</div>
+        </details>
+      </section>
+    </div>
+    <section class="panel extras">
+      <header class="panel-header"><h2>Before asking for a live pilot</h2></header>
+      <details><summary>1 · Can the team get the right data?</summary><div class="detail">With the meeting platform owner and privacy lead, map the source event ID, organizer, access, transcript status, language and permitted retention. Start with approved synthetic fixtures. Count all scheduled in-scope meetings, including those without a usable transcript. Route missing sources to the manual process.</div></details>
+      <details><summary>2 · Will the integration survive a bad day?</summary><div class="detail">Ask the Salesforce admin to test the seller’s actual field permissions and matching rules. Rehearse two open deals, a revoked permission, duplicate delivery, a stale edit and an unknown write outcome. Stop on ambiguity. Reconcile an uncertain result before retrying. Name the person who owns each exception.</div></details>
+      <details><summary>3 · Would a seller use it twice?</summary><div class="detail">Observe a seller finishing the same work manually and with assistance. Count retyping, corrections, active minutes and abandoned reviews. Ask what they would remove. Compare first-week users with those who return in week two and still have eligible meetings. A high approval rate can coexist with low usage.</div></details>
+      <details><summary>4 · Who can stop the pilot?</summary><div class="detail">Agree on stop conditions before rollout. For an exposed restricted field or a wrong-record proposal, pause the affected path, retain a minimal incident record and return to manual processing. Require the system owner to verify the fix with regression cases before resuming.</div></details>
+    </section>
+    <footer class="footnote">Planning exercise · No external systems or real seller activity</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Review one Northbank call, choose the right deal and see what a seller can safely update in a fictional Salesforce record."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    />
+    <title>MeetingOS · A seller’s next five minutes</title>
+    <link rel="stylesheet" href="demo.css" />
+    <script defer src="demo.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <strong class="brand"
+          ><svg aria-hidden="true" viewBox="0 0 36 36" width="34" height="34">
+            <rect width="36" height="36" rx="9" fill="#91ebcf" />
+            <path
+              d="M8 16v5m5-11v16m5-12v8m5-12v16m5-10v5"
+              stroke="#123e3d"
+              fill="none"
+              stroke-width="2.8"
+              stroke-linecap="round"
+            /></svg
+          >MeetingOS</strong
+        ><span>Interactive demo <b>v1.0</b></span
+        ><button id="reset">Start over</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="kicker">Northbank Foods &nbsp; / &nbsp; July 21, 2027</div>
+      <h1>What can you update after this call?</h1>
+      <p>
+        You’re Avery Brooks. Your next meeting starts in five minutes. Review the contract value and
+        Close Date before you go.
+      </p>
+      <noscript
+        ><p>
+          Turn on JavaScript for the guided exercise or
+          <a href="https://github.com/aashishsharma-dev/MeetingOS/blob/v1.0.0/docs/week-9.md"
+            >read the illustrated workflow</a
+          >.
+        </p></noscript
+      >
+      <div class="workspace">
+        <aside>
+          <div class="row">
+            <h2>Retail portal rollout</h2>
+            <span class="tag">Ended</span>
+          </div>
+          <p>Invitation order <strong>NB-1078</strong> · 9:30 am CT</p>
+          <hr />
+          <div class="kicker">Theo Okafor &nbsp; / &nbsp; Buyer</div>
+          <blockquote>
+            “Legal confirmed October 22, 2027 for signing the rollout contract.”
+          </blockquote>
+          <blockquote>“Finance approved the contract value of USD 149,000.”</blockquote>
+          <div class="policy">
+            <strong>Forecast rule for this exercise</strong>
+            <p>
+              Northbank requires a purchase order. Move the forecast only when both dates are known.
+              Use the later of signing and the purchase order.
+            </p>
+          </div>
+        </aside>
+        <section class="work" aria-label="Opportunity review">
+          <ol>
+            <li aria-current="step">Deal</li>
+            <li>Fields</li>
+            <li>Review</li>
+            <li>Receipt</li>
+          </ol>
+          <section class="step">
+            <h2 tabindex="-1">Which opportunity matches?</h2>
+            <p>
+              The buyer appears on two open deals. Compare the order on the invitation with each
+              record.
+            </p>
+            <button id="other" class="option">
+              <span
+                >Distribution Center Rollout<small
+                  >O05 &nbsp; · &nbsp; NB-1042 &nbsp; · &nbsp; $142,000</small
+                ></span
+              ><span aria-hidden="true">→</span>
+            </button>
+            <button id="right" class="option">
+              <span
+                >Retail Portal Rollout<small
+                  >O06 &nbsp; · &nbsp; NB-1078 &nbsp; · &nbsp; $126,000</small
+                ></span
+              ><span aria-hidden="true">→</span>
+            </button>
+            <p id="wrong" role="status"></p>
+          </section>
+          <section class="step" hidden>
+            <h2 tabindex="-1">Retail Portal Rollout · O06</h2>
+            <p>
+              Confirm each field separately. Approval leaves the record unchanged until you apply.
+            </p>
+            <div class="field">
+              <div class="row">
+                <h3>Close Date</h3>
+                <span id="dateState" class="tag">Pending</span>
+              </div>
+              <div class="pair">Sep 15 <span>→</span> <strong>Oct 22, 2027</strong></div>
+              <div class="buttons">
+                <button id="date">Approve date</button
+                ><button id="ask" aria-pressed="false">Ask for clarification</button>
+              </div>
+              <p id="dateNote" role="status"></p>
+            </div>
+            <div class="field">
+              <div class="row">
+                <h3>Amount</h3>
+                <span id="moneyState" class="tag">Pending</span>
+              </div>
+              <div class="pair">$126,000 <span>→</span> <strong>$149,000</strong></div>
+              <div class="buttons">
+                <button id="approve" aria-pressed="false">Approve amount</button
+                ><button id="leave" aria-pressed="false">Leave unchanged</button>
+              </div>
+            </div>
+            <button id="review" class="primary">Review decisions →</button>
+            <p id="message" role="status"></p>
+          </section>
+          <section class="step" hidden>
+            <h2 tabindex="-1" id="planTitle">Review the update</h2>
+            <p>Northbank Foods / Retail Portal Rollout · O06</p>
+            <div id="plan" class="field">
+              <h3>Amount only</h3>
+              <div class="pair">$126,000 <span>→</span> <strong>$149,000</strong></div>
+              <p>
+                Close Date and Budget confirmed stay out of the update. The purchase order question
+                remains unsent.
+              </p>
+              <label
+                ><input type="checkbox" id="lost" /> Simulate a lost response after the save</label
+              >
+            </div>
+            <p id="held" hidden>
+              No fields will change. Your purchase order question remains unsent. You can return to
+              review the approved contract value.
+            </p>
+            <div class="buttons">
+              <button id="back">Back to fields</button
+              ><button id="apply" class="primary">Apply in simulation →</button>
+            </div>
+          </section>
+          <section class="step" hidden>
+            <h2 tabindex="-1">Did the update save?</h2>
+            <p>
+              The acknowledgment never arrived. Retrying immediately could repeat work. Check the
+              original operation for proof first.
+            </p>
+            <button id="check" class="primary">Check outcome →</button>
+          </section>
+          <section class="step" hidden>
+            <h2 tabindex="-1">One simulated change saved</h2>
+            <p>Retail Portal Rollout · O06 · v1 → v2</p>
+            <div class="policy">
+              <strong>Demo receipt &nbsp; / &nbsp; O06-01</strong>
+              <div class="pair">$126,000 <span>→</span> <strong>$149,000</strong></div>
+              <p>Close Date stays September 15. Budget confirmed stays No. No task was created.</p>
+            </div>
+            <p>
+              <strong>Still open</strong> &nbsp; Ask procurement for the order date. Nothing has
+              been sent.
+            </p>
+            <div class="buttons">
+              <button id="replay">Replay the same request</button
+              ><button id="again">Start over</button>
+            </div>
+            <p role="status" id="proof"></p>
+          </section>
+        </section>
+      </div>
+      <footer>
+        <p>
+          Guided browser simulation with fictional records. Reloading resets the exercise. The
+          Python app runs locally and includes editing, renewed approval and persistent receipts.
+          Neither version connects to a live CRM.
+        </p>
+        <div class="buttons">
+          <a href="https://aashishbuilds.com/projects/meetingos/">Read the case study ↗</a
+          ><a href="https://github.com/aashishsharma-dev/MeetingOS">View on GitHub ↗</a>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

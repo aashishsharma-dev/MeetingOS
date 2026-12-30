@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recommendations · MeetingOS</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/recommend.css">
+  <script src="/static/recommend.js" defer></script>
+</head>
+<body>
+  <header class="app-bar">
+    <div class="wrap">
+      <a class="brand" href="/learn" aria-label="MeetingOS learning tools" title="Learning tools">
+        <svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#066a62"/>
+          <path d="M7 13v7m4.5-12v16M16 12v7m4.5-11v16M25 13v7" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        MeetingOS
+      </a>
+      <span class="org">Meridian Systems</span>
+      <a class="lab-link" href="/extract">Transcript lab</a>
+      <a class="lab-link" id="match-link" href="/resolve">Deal matching</a>
+      <a class="lab-link" href="/acme">Opportunity review</a>
+      <a class="lab-link" href="/seller">Seller review</a>
+      <span class="environment">Read-only preview</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="heading">
+      <div><h1>Recommendations</h1><p>Does the signing date justify changing the opportunity forecast?</p></div>
+      <label class="picker">Example
+        <select id="scenario" disabled>
+          <option value="practice">Northbank · Practice</option>
+        </select>
+      </label>
+    </header>
+    <div id="practice" hidden><span><strong>Practice</strong> · A simulated seller confirmed the Northbank match. Your saved meeting is separate.</span>
+      <a href="/recommend?meeting=M03">View saved M03 →</a></div>
+    <p id="message" role="status"></p>
+    <div id="problem" role="alert" hidden><span id="error"></span><button class="secondary" id="reload">Reload records</button></div>
+    <div id="content" hidden>
+      <div class="columns">
+        <section class="panel">
+          <header class="panel-header"><h2>Opportunity &amp; evidence</h2><span class="tag" id="mid"></span></header>
+          <div class="inside">
+            <div id="org"></div>
+            <h3 id="deal"></h3>
+            <p class="small" id="detail"></p>
+            <div id="numbers">
+              <div><span>Current close date</span><strong id="original"></strong></div>
+              <div><span id="reported-label">Reported signing date</span><strong id="reported"></strong></div>
+            </div>
+            <div id="impact" hidden></div>
+            <div id="quotes"></div>
+            <p id="source" class="small"></p>
+            <a id="fix" class="primary" href="/resolve" hidden>Open Deal matching →</a>
+            <a id="try" href="/recommend" hidden>Try the practice example →</a>
+          </div>
+        </section>
+        <section class="panel">
+          <header class="panel-header"><h2>Close Date decision</h2><span class="tag">Opportunity.CloseDate</span></header>
+          <div class="inside">
+            <fieldset id="rule">
+              <legend>Which milestone defines expected close?</legend>
+              <div class="options">
+                <label><input type="radio" name="rule" value="unknown" checked><span>Unknown</span></label>
+                <label><input type="radio" name="rule" value="signing"><span>Contract signing</span></label>
+                <label><input type="radio" name="rule" value="purchase_order"><span>Purchase order</span></label>
+              </div>
+              <label id="assumption" hidden><input type="checkbox" id="final"><span>Assume both parties will sign on this date and no other closing conditions remain.</span></label>
+              <p class="small">These assumptions apply only to this preview.</p>
+            </fieldset>
+            <div id="outcome" role="status" aria-live="polite" aria-atomic="true">
+              <h3 id="status-title"></h3>
+              <p id="explanation"></p>
+              <div id="proposal" hidden></div>
+              <p id="action"></p>
+            </div>
+            <div id="trace">
+              <h3>How we decided</h3>
+              <ol id="checks"></ol>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="panel" id="other" hidden>
+        <header class="panel-header"><h2>Other meeting evidence</h2><span class="tag">Read only</span></header>
+        <div id="signals"></div>
+      </section>
+    </div>
+    <footer class="footnote">Synthetic Salesforce data · No approvals, field updates or tasks are saved</footer>
+  </main>
+</body>
+</html>

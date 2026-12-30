@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meetings · MeetingOS</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/meetings.css">
+  <script src="/static/meetings.js" defer></script>
+</head>
+<body>
+  <header class="app-bar">
+    <div class="wrap">
+      <a class="brand" href="/learn" aria-label="MeetingOS learning tools" title="Learning tools">
+        <svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#066a62"/>
+          <path d="M7 13v7m4.5-12v16M16 12v7m4.5-11v16M25 13v7" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        MeetingOS
+      </a>
+      <span class="org">Meridian Systems</span>
+      <a class="lab-link" href="/extract">Transcript lab</a>
+      <a class="lab-link" href="/pilot">Pilot lab</a>
+      <span class="environment">Practice workspace</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="heading">
+      <div><h1 id="headline" tabindex="-1">Meetings</h1>
+      <p id="subtitle">Turn a customer conversation into changes you can review.</p></div>
+      <a href="/meetings" class="secondary" id="new" hidden>All meetings</a>
+    </header>
+    <div id="problem" role="alert" hidden></div>
+    <div class="workspace">
+      <form id="intake" class="panel">
+        <header class="panel-header">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5Z M14 3v5h5M9 12h6M9 16h4"/></svg>
+          <h2>New meeting</h2><button type="button" id="clear">Clear form</button>
+        </header>
+        <div class="fields">
+          <label>Meeting title<input name="title" maxlength="90" required placeholder="Quarterly check-in"></label>
+          <label>Customer email<input name="contact_email" type="email" list="contacts" placeholder="name@company.example" required maxlength="140" autocomplete="off"></label>
+          <datalist id="contacts"></datalist>
+          <label>Meeting date<input name="date" type="date" required></label>
+          <label>Time zone<input name="timezone" list="zones" required maxlength="80" placeholder="America/Toronto"></label>
+          <datalist id="zones"><option>America/Toronto</option><option>America/Chicago</option><option>America/New_York</option><option>America/Los_Angeles</option><option>Europe/Paris</option><option>UTC</option></datalist>
+          <label class="wide">Transcript<textarea name="text" required maxlength="2400" rows="7" placeholder="Speaker: What the customer said"></textarea></label>
+          <p class="wide hint">Use one speaker per line, up to 20 lines. Use synthetic data only. Saved transcripts stay in this local workspace.</p>
+        </div>
+        <footer><span id="count"></span><button class="primary" type="submit">Save &amp; find opportunity <span aria-hidden="true">→</span></button></footer>
+      </form>
+      <section class="panel" id="match" hidden>
+        <header class="panel-header"><h2 id="meeting-title"></h2></header>
+        <div class="body">
+          <p id="customer"></p>
+          <div id="quotes"></div>
+          <p id="findings"></p>
+          <h2 id="choice-label">Confirm the opportunity</h2>
+          <p id="guidance"></p>
+          <label id="order-label" hidden>Verified order number<input id="order" maxlength="64" autocomplete="off" placeholder="Use an independent order confirmation"></label>
+          <div id="choices"></div>
+        </div>
+      </section>
+      <aside>
+        <section class="panel" id="examples">
+          <header class="panel-header"><h2>Practice examples</h2><span class="tag">Synthetic</span></header>
+          <button type="button" id="toronto"><span class="initials">AC</span><span><strong>Toronto dispatch</strong><small>One deal · Date, amount and budget</small></span><span aria-hidden="true">↗</span></button>
+          <button type="button" id="northbank"><span class="initials">NF</span><span><strong>Northbank rollout</strong><small>Two deals · Verify the order</small></span><span aria-hidden="true">↗</span></button>
+        </section>
+        <section class="panel" id="saved">
+          <header class="panel-header"><h2>Saved meetings</h2><span class="tag" id="total"></span></header>
+          <div id="history"></div>
+        </section>
+      </aside>
+    </div>
+    <p class="footnote">Only approved changes can reach the mock CRM. No messages are sent.</p>
+  </main>
+</body>
+</html>

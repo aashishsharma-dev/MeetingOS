@@ -1,0 +1,31 @@
+{
+  "meeting": {
+    "id": "R01",
+    "title": "Retail rollout follow-up",
+    "date": "2027-06-22",
+    "timezone": "America/Chicago",
+    "contact_email": "theo.okafor@northbankfoods.example",
+    "opportunity_id": "O06",
+    "lines": [
+      {"speaker": "Theo Okafor", "text": "Legal confirmed October 1, 2027 for signing the rollout contract."},
+      {"speaker": "Theo Okafor", "text": "Finance approved the contract value of USD 138,000."},
+      {"speaker": "Theo Okafor", "text": "Finance approved the budget."}
+    ]
+  },
+  "account_id": "A03",
+  "contact_id": "C05",
+  "order_ref": "NB-1078",
+  "policy_id": "Demo forecast policy v1",
+  "task_create_allowed": true,
+  "forecast": {"milestone": "signing", "final": true},
+  "corrections": {
+    "CloseDate": {
+      "date": "2027-06-23",
+      "line": {"speaker": "Theo Okafor", "text": "Legal confirmed October 8, 2027 for signing the rollout contract."}
+    },
+    "Amount": {
+      "date": "2027-06-23",
+      "line": {"speaker": "Theo Okafor", "text": "Finance approved the revised contract value of USD 135,000."}
+    }
+  }
+}

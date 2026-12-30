@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transcript lab · MeetingOS</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/extract.css">
+  <script src="/static/extract.js" defer></script>
+</head>
+<body>
+  <header class="app-bar">
+    <div class="wrap">
+      <a class="brand" href="/learn" aria-label="MeetingOS learning tools" title="Learning tools">
+        <svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#066a62"/>
+          <path d="M7 13v7m4.5-12v16M16 12v7m4.5-11v16M25 13v7" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        MeetingOS
+      </a>
+      <span class="org">Meridian Systems</span>
+      <a class="lab-link" href="/meetings">Meetings</a>
+      <a class="lab-link" href="/resolve">Deal matching</a>
+      <a class="lab-link" href="/acme">Opportunity review</a>
+      <a class="lab-link" href="/recommend">Recommendations</a>
+      <span class="environment">Read-only lab</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="heading">
+      <div><h1>Transcript lab</h1><p class="sub">Inspect what the speaker said before proposing a CRM change.</p></div>
+      <nav aria-label="Lab view"><a href="#extract" id="lab-link">Extract</a><a href="#benchmark" id="score-link">Benchmark</a></nav>
+    </header>
+    <p id="error" role="alert" hidden></p>
+    <section id="lab" class="columns">
+      <form class="panel" id="input-panel">
+        <div class="panel-header">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H9l-5 4ZM8 9h8M8 13h5"/></svg>
+          <h2>Source transcript</h2><span class="tag">Synthetic data only</span>
+        </div>
+        <div class="fields">
+          <label>Example<select id="sample" name="sample" disabled></select></label>
+          <div class="date-fields">
+            <label>Meeting date<input id="date" type="date" required></label>
+            <label>Time zone<input id="zone" list="zones" autocomplete="off" required></label>
+            <datalist id="zones"></datalist>
+          </div>
+          <label for="text" class="text-label">Dialogue <span id="length"></span></label>
+          <textarea id="text" rows="12" maxlength="2400" spellcheck="false" required aria-describedby="input-note"></textarea>
+          <p id="input-note">Use one turn per line, such as “Sam: I will send the quote.” Up to 20 lines. Pasted text stays in memory.</p>
+        </div>
+        <div class="decision">
+          <div class="actions">
+            <button type="submit" class="secondary" id="run" disabled>Run rules</button>
+            <button type="submit" class="primary" id="compare" disabled>Compare with Qwen</button>
+          </div>
+          <p id="runtime" role="status">Loading examples…</p>
+        </div>
+      </form>
+      <article class="panel" id="results" aria-label="Extraction results">
+        <div class="panel-header">
+          <h2>Extracted mentions</h2>
+          <span class="tag" id="total" role="status"></span>
+        </div>
+        <div id="switch" hidden><button id="rules-tab" type="button">Rules</button><button id="qwen-tab" type="button">Qwen</button></div>
+        <p id="empty" class="pad" hidden>Run the extractors to inspect this version of the dialogue.</p>
+        <div id="output" hidden>
+          <div id="evidence" aria-live="polite">
+            <strong id="byline"></strong><blockquote id="quote"></blockquote>
+            <div id="caution"></div>
+          </div>
+          <div class="table-head" aria-hidden="true"><span>Field</span><span>Interpretation</span><span>Source</span></div>
+          <div id="mentions"></div>
+          <div id="notes"></div>
+          <details><summary>Extractive summary</summary><div id="summary"></div></details>
+          <details id="rejects" hidden><summary id="rejected-count"></summary><div id="rejected"></div></details>
+        </div>
+      </article>
+    </section>
+    <section id="benchmark" hidden aria-label="Saved development evaluation">
+      <div class="panel">
+        <div class="panel-header"><h2>Rules vs. local Qwen</h2><span class="tag">Recorded development run</span></div>
+        <div id="scores" class="table-wrap"></div>
+        <p id="benchmark-note"></p>
+      </div>
+      <div class="case-grid">
+        <div class="panel">
+          <div class="panel-header"><h2>Test conversations</h2><span class="tag">Exact matches</span></div>
+          <div id="cases"></div>
+        </div>
+        <article class="panel">
+          <header class="panel-header"><h2 id="case-name"></h2><button class="lab-link" id="open-case">Open in lab ↗</button></header>
+          <div id="case-source"></div>
+          <div id="case-results"></div>
+        </article>
+      </div>
+    </section>
+    <footer class="footnote">Local extraction only · No CRM writes, tasks or messages</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deal matching · MeetingOS</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/resolve.css">
+  <script src="/static/resolve.js" defer></script>
+</head>
+<body>
+  <header class="app-bar">
+    <div class="wrap">
+      <a class="brand" href="/learn" aria-label="MeetingOS learning tools" title="Learning tools">
+        <svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#066a62"/>
+          <path d="M7 13v7m4.5-12v16M16 12v7m4.5-11v16M25 13v7" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        MeetingOS
+      </a>
+      <span class="org">Meridian Systems</span>
+      <a class="lab-link" href="/extract">Transcript lab</a>
+      <a class="lab-link" href="/acme">Opportunity review</a>
+      <a class="lab-link" id="to-recommend" href="/recommend">Recommendations</a>
+      <span class="environment">Mock Salesforce</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="heading">
+      <div><h1>Deal matching</h1><p>Which opportunity does this meeting belong to?</p></div>
+      <label class="picker">Meeting
+        <select id="meeting" disabled></select>
+      </label>
+    </header>
+    <p id="message" role="status">Looking up the meeting…</p>
+    <div id="problem" role="alert" hidden><span id="error"></span><button class="secondary" id="reload">Reload records</button></div>
+    <div class="columns" id="content" hidden>
+      <section class="panel">
+        <div class="panel-header"><h2>Meeting evidence</h2><span id="date" class="tag"></span></div>
+        <div class="path">
+          <div class="step">
+            <span class="counter">1</span>
+            <div><p class="label">Participant email → Contact</p><strong id="person"></strong><p id="email"></p></div>
+          </div>
+          <div class="step">
+            <span class="counter">2</span>
+            <div><p class="label">Contact → Account</p><strong id="company"></strong></div>
+          </div>
+        </div>
+        <div class="bar">Transcript <span id="linecount"></span></div>
+        <ol id="transcript"></ol>
+        <div id="dates" hidden><strong>Close date evidence</strong><div id="mentions"></div></div>
+      </section>
+      <section class="panel" id="compare">
+        <header class="panel-header"><span class="counter">3</span><h2>Compare opportunities</h2><span id="state" role="status"></span></header>
+        <div class="scope">
+          <p id="scope"></p>
+          <p id="access"></p>
+        </div>
+        <form id="choice">
+          <fieldset id="deals"><legend class="sr">Choose a verified opportunity</legend></fieldset>
+          <div id="decision">
+            <div id="reply" hidden><strong>Simulated follow-up</strong><p id="answer"></p></div>
+            <div id="note"><p id="outdated" hidden>Earlier evidence has changed. Start a fresh review.</p><strong id="decision-title"></strong><p id="explanation"></p></div>
+            <a id="next-step" class="primary" hidden>Check recommendations →</a>
+            <div id="clarification" hidden>
+              <button type="button" class="primary" id="clarify">Show simulated reply</button>
+              <span>No message will be sent.</span>
+            </div>
+            <div id="confirming" hidden>
+              <label for="reason">Evidence for this choice</label>
+              <input id="reason" minlength="4" maxlength="240" placeholder="Describe what confirms this deal" autocomplete="off">
+              <div class="save"><p id="match-check" aria-live="polite"></p><button class="primary" id="confirm" disabled>Confirm match</button></div>
+            </div>
+          </div>
+        </form>
+        <details id="history-block" hidden><summary>Match history</summary><ol id="history"></ol></details>
+      </section>
+    </div>
+    <footer class="footnote">Synthetic records · Matching saves local evidence only · No CRM updates</footer>
+  </main>
+</body>
+</html>

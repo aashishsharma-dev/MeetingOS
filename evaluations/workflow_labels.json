@@ -1,0 +1,22 @@
+{
+  "W01": {"target": "O03", "proposals": {"CloseDate": "2027-11-12", "Amount": 74000, "Budget_Confirmed__c": true}, "outcome": "applied", "changes": {"CloseDate": "2027-11-12"}, "tasks": 1, "due": "2027-06-22"},
+  "W02": {"target": "O03", "proposals": {"CloseDate": "2027-09-09"}, "outcome": "applied", "changes": {"CloseDate": "2027-09-09"}, "tasks": 1, "due": "2027-06-22"},
+  "W03": {"target": "O06", "proposals": {"Amount": 153000}, "outcome": "applied", "changes": {"Amount": 153000}, "tasks": 0},
+  "W04": {"target": null, "proposals": {}, "outcome": "blocked", "changes": {}, "tasks": 0},
+  "W05": {"target": null, "proposals": {}, "outcome": "blocked", "changes": {}, "tasks": 0},
+  "W06": {"target": null, "proposals": {}, "outcome": "blocked", "changes": {}, "tasks": 0},
+  "W07": {"target": null, "proposals": {}, "outcome": "blocked", "changes": {}, "tasks": 0},
+  "W08": {"target": null, "proposals": {}, "outcome": "blocked", "changes": {}, "tasks": 0},
+  "W09": {"target": "O03", "proposals": {}, "outcome": "withheld", "changes": {}, "tasks": 0},
+  "W10": {"target": "O03", "proposals": {}, "outcome": "withheld", "changes": {}, "tasks": 0},
+  "W11": {"target": "O03", "proposals": {}, "outcome": "withheld", "changes": {}, "tasks": 0},
+  "W12": {"target": "O03", "proposals": {}, "outcome": "withheld", "changes": {}, "tasks": 0},
+  "W13": {"target": "O03", "proposals": {}, "outcome": "withheld", "changes": {}, "tasks": 0},
+  "W14": {"target": "O03", "proposals": {"Budget_Confirmed__c": true}, "outcome": "rejected", "changes": {}, "tasks": 0},
+  "W15": {"target": "O03", "proposals": {"Amount": 75000}, "outcome": "stale", "changes": {}, "tasks": 0},
+  "W16": {"target": "O03", "proposals": {"CloseDate": "2027-10-14"}, "outcome": "retryable", "changes": {}, "tasks": 0},
+  "W17": {"target": "O09", "proposals": {"Amount": 36000}, "outcome": "applied", "changes": {"Amount": 36000}, "tasks": 0},
+  "W18": {"target": "O03", "proposals": {"Amount": 72500}, "outcome": "applied", "changes": {"Amount": 72500}, "tasks": 0},
+  "W19": {"target": "O09", "proposals": {}, "outcome": "withheld", "changes": {}, "tasks": 0},
+  "W20": {"target": "O05", "proposals": {"CloseDate": "2027-10-13"}, "outcome": "applied", "changes": {"CloseDate": "2027-10-13"}, "tasks": 0}
+}

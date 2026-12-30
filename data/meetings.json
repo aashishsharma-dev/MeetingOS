@@ -1,0 +1,55 @@
+[
+  {
+    "id": "M01", "title": "Enterprise expansion review",
+    "date": "2027-06-14", "timezone": "America/New_York",
+    "contact_email": "sarah.johnson@acme.example", "opportunity_id": "O01",
+    "lines": [
+      {"speaker": "Sarah Johnson", "text": "We received approval from our CFO for a revised contract value of $350,000."},
+      {"speaker": "Sarah Johnson", "text": "Unfortunately, procurement will need additional time, so we are now targeting September 30 for contract signature."},
+      {"speaker": "Sarah Johnson", "text": "Our security team would also like to review your SOC 2 report before proceeding."},
+      {"speaker": "Sarah Johnson", "text": "Could you send that to us by Friday?"},
+      {"speaker": "Sarah Johnson", "text": "We would like to schedule a technical implementation discussion next Tuesday."}
+    ]
+  },
+  {
+    "id": "M02", "title": "Toronto pilot budget options",
+    "date": "2027-06-14", "timezone": "America/Toronto",
+    "contact_email": "sofia.chen@acmelogistics.example", "opportunity_id": "O03",
+    "lines": [
+      {"speaker": "Noah Miller", "text": "Should we include the weekend dispatch team in the pilot?"},
+      {"speaker": "Sofia Chen", "text": "If finance approves the extra shifts, we might be able to spend CAD 95,000."},
+      {"speaker": "Sofia Chen", "text": "That's a planning figure only. Please keep the existing quote for now."}
+    ]
+  },
+  {
+    "id": "M03", "title": "Rollout contract timing",
+    "date": "2027-06-15", "timezone": "America/Chicago",
+    "contact_email": "theo.okafor@northbankfoods.example", "opportunity_id": null,
+    "lines": [
+      {"speaker": "Theo Okafor", "text": "Legal confirmed October 1, 2027 for signing the rollout contract."},
+      {"speaker": "Avery Brooks", "text": "Which rollout did they mean, distribution or retail?"},
+      {"speaker": "Rina Park", "text": "The note doesn't say. I'll check the order number with legal."}
+    ]
+  },
+  {
+    "id": "M04", "title": "Supplier suite amendment",
+    "date": "2027-06-16", "timezone": "Europe/Paris",
+    "contact_email": "elodie.martin@kestrelworks.example", "opportunity_id": "O07",
+    "lines": [
+      {"speaker": "Élodie Martin", "text": "Our signed order covers the first two plants."},
+      {"speaker": "Élodie Martin", "text": "Finance approved a revised total of EUR 215,000 to add Lyon. Can you reopen the deal and change the original amount?"},
+      {"speaker": "Mina Ford", "text": "I'll ask our contracts team about an amendment."}
+    ]
+  },
+  {
+    "id": "M05", "title": "Client onboarding handoff",
+    "date": "2027-06-17", "timezone": "America/Los_Angeles",
+    "contact_email": "morgan.hall@juniperlane.example", "opportunity_id": "O09",
+    "lines": [
+      {"speaker": "Morgan Hall", "text": "Our operations director confirmed July 7, 2027 for signing the onboarding agreement."},
+      {"speaker": "Ari Shah", "text": "That's different from the July 12, 2027 signature date our legal team confirmed this morning."},
+      {"speaker": "Morgan Hall", "text": "I'll reconcile the two dates and get back to you."},
+      {"speaker": "Morgan Hall", "text": "Could you send the onboarding checklist by June 18? We're still missing the tax documentation."}
+    ]
+  }
+]

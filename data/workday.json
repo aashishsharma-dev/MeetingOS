@@ -1,0 +1,47 @@
+[
+  {
+    "ended": "09:30", "minutes": 30, "order": "NB-1078",
+    "source": {
+      "title": "Retail portal rollout",
+      "contact_email": "theo.okafor@northbankfoods.example",
+      "date": "2027-07-21", "timezone": "America/Chicago",
+      "text": "Avery Brooks: Let's check the retail rollout timeline and the final commercial terms.\nTheo Okafor: Legal confirmed October 22, 2027 for signing the rollout contract.\nTheo Okafor: Finance approved the contract value of USD 149,000.\nTheo Okafor: Finance approved the budget.\nTheo Okafor: Please send the revised rollout proposal by July 22, 2027.\nAvery Brooks: I'll schedule the implementation handoff by July 26, 2027."
+    }
+  },
+  {
+    "ended": "16:15", "minutes": 45,
+    "source": {
+      "title": "Enterprise expansion review",
+      "contact_email": "sarah.johnson@acme.example",
+      "date": "2027-07-20", "timezone": "America/Chicago",
+      "text": "Sarah Johnson: Finance approved the contract value of USD 315,000.\nSarah Johnson: Finance approved the budget.\nAvery Brooks: I'll share the final pricing breakdown by July 21, 2027."
+    }
+  },
+  {
+    "ended": "11:30", "minutes": 30,
+    "source": {
+      "title": "Service desk renewal",
+      "contact_email": "mateo.ross@acme.example",
+      "date": "2027-07-20", "timezone": "America/Chicago",
+      "text": "Mateo Ross: Legal confirmed November 5, 2027 for signing the renewal contract.\nAvery Brooks: Thanks for walking me through the procurement process."
+    }
+  },
+  {
+    "ended": "14:00", "minutes": 30,
+    "source": {
+      "title": "Dispatch pilot check-in",
+      "contact_email": "sofia.chen@acmelogistics.example",
+      "date": "2027-07-19", "timezone": "America/Chicago",
+      "text": "Sofia Chen: The dispatch team finished testing the routing changes in Toronto.\nSofia Chen: Please share the updated onboarding guide by July 23, 2027."
+    }
+  },
+  {
+    "ended": "10:45", "minutes": 15,
+    "source": {
+      "title": "Onboarding kickoff",
+      "contact_email": "morgan.hall@juniperlane.example",
+      "date": "2027-07-16", "timezone": "America/Chicago",
+      "text": "Morgan Hall: The team has access to the new client portal.\nMorgan Hall: We discussed the training plan for our studio managers."
+    }
+  }
+]
